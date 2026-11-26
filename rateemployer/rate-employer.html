@@ -9,7 +9,7 @@
 </head>
 <body>
   <div class="app-frame">
-    <!-- Header -->
+    
     <header class="app-header">
       <a href="profile.html" class="icon-btn" aria-label="Back"><i class="fa-solid fa-chevron-left"></i></a>
       <h1 class="header-title">Rate Employer</h1>
@@ -17,7 +17,7 @@
     </header>
 
     <main class="main-content">
-      <!-- Employer & Job Summary Card -->
+      
       <div class="employer-card">
         <div class="employer-avatar">
           <i class="fa-solid fa-user"></i>
@@ -26,11 +26,11 @@
         <p class="job-context">Completed Job: <strong>House Cleaning</strong></p>
       </div>
 
-      <!-- Rating Section -->
+      
       <div class="rating-section">
         <h3 class="section-title">How was your experience?</h3>
         
-        <!-- Interactive Star Rating -->
+       
         <div class="star-rating-container" id="starContainer">
           <i class="fa-solid fa-star star active" data-rating="1"></i>
           <i class="fa-solid fa-star star active" data-rating="2"></i>
@@ -41,7 +41,7 @@
         <p class="rating-status-text" id="ratingText">Great Experience!</p>
       </div>
 
-      <!-- Quick Feedback Tags -->
+     
       <div class="feedback-tags-section">
         <h3 class="section-title">What went well? (Optional)</h3>
         <div class="tags-grid">
@@ -52,7 +52,7 @@
         </div>
       </div>
 
-      <!-- Written Review Box -->
+      
       <div class="review-input-section">
         <h3 class="section-title">Write a Review</h3>
         <div class="textarea-wrapper">
@@ -61,14 +61,14 @@
         </div>
       </div>
 
-      <!-- Submit Button -->
+      
       <button type="button" class="submit-rating-btn" onclick="alert('Rating submitted successfully! Thank you.'); window.location.href='profile.html';">
         Submit Review
       </button>
     </main>
   </div>
 
-  <!-- Optional simple interactive script for star rating effect -->
+  
   <script>
     const stars = document.querySelectorAll('.star');
     const ratingText = document.getElementById('ratingText');
@@ -88,7 +88,7 @@
       });
     });
 
-    // Tag chip toggle behavior
+    
     document.querySelectorAll('.tag-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         chip.classList.toggle('active');
