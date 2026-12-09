@@ -58,7 +58,7 @@
                     <div class="form-group">
                         <div class="label-row">
                             <label class="form-label" for="password">Password</label>
-                            <a href="#forgot" onclick="showModal('Forgot Password', 'Password reset instructions have been sent to your email.')" class="forgot-link">Forgot?</a>
+                            <a href="../forgotpassword/forgotpassword.html" onclick="showModal('Forgot Password', 'Password reset instructions have been sent to your email.')" class="forgot-link">Forgot?</a>
                         </div>
                         <div class="input-wrapper">
                             <span class="input-icon">
@@ -106,7 +106,7 @@
                 
                 <p class="signup-prompt">
                     Don't have an account yet? 
-                    <a href="#signup" onclick="showModal('Sign Up', 'Redirecting to Community Work Finder registration...')" class="signup-link">Sign up</a>
+                    <a href="../signup/signup.html" onclick="showModal('Sign Up', 'Redirecting to Community Work Finder registration...')" class="signup-link">Sign up</a>
                 </p>
             </div>
         </div>
@@ -138,7 +138,7 @@
         function handleLogin(event) {
             event.preventDefault();
             const username = document.getElementById('username').value;
-            showModal('Login Successful', `Welcome back, ${username}! Redirecting to Community Work Finder dashboard...`);
+            window.location.href='../homepage/homepage.html';
         }
 
         function showModal(title, description) {
