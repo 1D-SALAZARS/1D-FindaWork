@@ -159,3 +159,5 @@ body {
   cursor: pointer;
   margin-top: 10px;
 }
+/* Responsive layout and accessible focus states */
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{min-height:100vh;min-height:100dvh}button,input,select,textarea{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(27,123,67,.3);outline-offset:2px}.app-frame{width:min(100%,760px);max-width:760px;height:min(920px,100dvh);min-height:600px;border-radius:22px}.main-content{min-height:0}.bottom-nav{flex-shrink:0}@media(max-width:600px){body{align-items:stretch;padding:0}.app-frame{width:100%;max-width:none;height:100dvh;min-height:100dvh;border-radius:0;box-shadow:none}}@media(min-width:601px){body{padding:24px}}
