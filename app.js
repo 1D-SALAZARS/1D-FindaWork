@@ -34,9 +34,9 @@
   const form=document.querySelector(".post-job-form");
   if(form)form.addEventListener("submit",e=>{
     e.preventDefault();const f=form.querySelectorAll("input,select,textarea");
-    const [title,category,location,date,pay,rate,description]=Array.from(f,x=>x.value.trim());
+    const [title,category,jobLocation,date,pay,rate,description]=Array.from(f,x=>x.value.trim());
     if(!title||!category||!location||!pay||Number(pay)<=0||!description){form.reportValidity();return;}
-    const jobs=read("cwf.jobs");jobs.push({title,category,location,date,pay,rate,description});write("cwf.jobs",jobs);
+    const jobs=read("cwf.jobs");jobs.push({title,category,location:jobLocation,date,pay,rate,description});write("cwf.jobs",jobs);
     alert("Job added to this browser's demo feed.");location.href="../findjob/find-jobs.html";
   });
   const apply=document.querySelector(".apply-btn");
