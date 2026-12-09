@@ -2,16 +2,14 @@
 declare(strict_types=1);
 
 /*
- * InfinityFree setup:
- * 1. Create a MySQL database in the InfinityFree Control Panel.
- * 2. Replace the values below with the exact credentials shown under MySQL Databases.
- * 3. The host is NOT localhost. Copy the full MySQL hostname shown in the panel.
- * 4. Never commit real database passwords to a public GitHub repository.
+ * InfinityFree database settings.
+ * The database password is intentionally left blank as a placeholder.
+ * Enter it privately in this file after uploading; never commit the real password.
  */
 return [
-    'host' => 'YOUR_INFINITYFREE_MYSQL_HOST',
-    'database' => 'YOUR_DATABASE_NAME',
-    'username' => 'YOUR_DATABASE_USERNAME',
-    'password' => 'CHANGE_THIS_TO_YOUR_DATABASE_PASSWORD',
+    'host' => 'sql313.infinityfree.com',
+    'database' => 'if0_43540396_findawork',
+    'username' => 'if0_43540396',
+    'password' => 'SET_YOUR_INFINITYFREE_HOSTING_PASSWORD_HERE',
     'charset' => 'utf8mb4',
 ];
