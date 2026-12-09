@@ -29,7 +29,7 @@
         <p class="brand-subtitle">Join community workers & employers today</p>
       </header>
 
-      <form class="signup-form" onsubmit="event.preventDefault(); alert('Account created successfully!');">
+      <form class="signup-form" id="signupForm">
         
         
         <div class="form-group">
@@ -101,6 +101,7 @@
           </div>
         </div>
 
+        <p id="signupMessage" role="status" aria-live="polite"></p>
         <button type="submit" class="submit-btn">
           Create Account <i class="ph-bold ph-arrow-right"></i>
         </button>
@@ -114,7 +115,45 @@
     </div>
   </main>
 
+
   <script>
+    const signupForm = document.getElementById('signupForm');
+    signupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const message = document.getElementById('signupMessage');
+      const password = document.getElementById('password').value;
+      if (password !== document.getElementById('confirm-password').value) {
+        message.textContent = 'Passwords do not match.';
+        message.style.color = '#b42318';
+        return;
+      }
+      const phone = '+63' + document.getElementById('phone').value.replace(/\D/g, '');
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const button = signupForm.querySelector('button[type="submit"]');
+      button.disabled = true;
+      message.textContent = 'Creating your account...';
+      try {
+        const response = await fetch('../api/index.php?action=register', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            fullname: document.getElementById('fullname').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone, password, role
+          })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || 'Registration failed.');
+        message.textContent = 'Account created! Redirecting...';
+        message.style.color = '#187a35';
+        window.location.href = '../homepage/homepage.html';
+      } catch (error) {
+        message.textContent = error.message || 'Could not connect. Please try again.';
+        message.style.color = '#b42318';
+        button.disabled = false;
+      }
+    });
     function togglePasswordVisibility(inputId, btn) {
       const input = document.getElementById(inputId);
       const icon = btn.querySelector('i');
