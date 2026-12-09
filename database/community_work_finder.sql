@@ -9,22 +9,7 @@ CREATE DATABASE IF NOT EXISTS community_work_finder
 USE community_work_finder;
 
 SET NAMES utf8mb4;
-SET FOREIGN_KEY_CHECKS = 0;
-
-DROP TABLE IF EXISTS notifications;
-DROP TABLE IF EXISTS password_reset_tokens;
-DROP TABLE IF EXISTS review_tags;
-DROP TABLE IF EXISTS reviews;
-DROP TABLE IF EXISTS messages;
-DROP TABLE IF EXISTS conversations;
-DROP TABLE IF EXISTS saved_jobs;
-DROP TABLE IF EXISTS job_applications;
-DROP TABLE IF EXISTS jobs;
-DROP TABLE IF EXISTS categories;
-DROP TABLE IF EXISTS user_skills;
-DROP TABLE IF EXISTS users;
-
-SET FOREIGN_KEY_CHECKS = 1;
+-- Import once into a new/empty database. This script intentionally does not drop existing tables or data.
 
 -- Signup, login, and profile page.
 CREATE TABLE users (
