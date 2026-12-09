@@ -45,12 +45,12 @@
                     
                     
                     <div class="form-group">
-                        <label class="form-label" for="username">Email or Username</label>
+                        <label class="form-label" for="username">Email Address</label>
                         <div class="input-wrapper">
                             <span class="input-icon">
                                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
                             </span>
-                            <input type="text" id="username" required placeholder="enter email" class="form-input">
+                            <input type="email" id="username" required placeholder="enter email" class="form-input">
                         </div>
                     </div>
 
@@ -84,7 +84,8 @@
                         <span>Log In</span>
                         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </button>
-                </form>
+                    <p id="loginMessage" role="status" aria-live="polite"></p>
+            </form>
 
                 
                 <div class="divider-container">
@@ -135,10 +136,32 @@
             }
         }
 
-        function handleLogin(event) {
+        async function handleLogin(event) {
             event.preventDefault();
-            const username = document.getElementById('username').value;
-            window.location.href='../homepage/homepage.html';
+            const message = document.getElementById('loginMessage');
+            const button = document.querySelector('#loginForm button[type="submit"]');
+            button.disabled = true;
+            message.textContent = 'Signing in...';
+            try {
+                const response = await fetch('../api/index.php?action=login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        email: document.getElementById('username').value.trim(),
+                        password: document.getElementById('password').value
+                    })
+                });
+                const data = await response.json();
+                if (!response.ok || !data.ok) throw new Error(data.error || 'Login failed.');
+                message.textContent = 'Login successful. Redirecting...';
+                message.style.color = '#187a35';
+                window.location.href = '../homepage/homepage.html';
+            } catch (error) {
+                message.textContent = error.message || 'Could not connect. Please try again.';
+                message.style.color = '#b42318';
+                button.disabled = false;
+            }
         }
 
         function showModal(title, description) {
