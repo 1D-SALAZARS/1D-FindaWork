@@ -1,0 +1,1 @@
+document.addEventListener('click',function(e){const b=e.target.closest('.menu-toggle');if(b)document.querySelector('.main-nav')?.classList.toggle('open')});
