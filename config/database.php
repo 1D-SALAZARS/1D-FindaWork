@@ -6,4 +6,5 @@ return [
  'database'=>'if0_43540396_findawork',
  'username'=>'if0_43540396',
  'password'=>'',
+ 'charset'=>'utf8mb4',
 ];
