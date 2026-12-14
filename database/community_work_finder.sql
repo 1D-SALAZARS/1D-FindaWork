@@ -4,12 +4,10 @@
 -- PHP must use PDO prepared statements and password_hash()/password_verify().
 -- Do not store plaintext passwords or OTP values.
 
-CREATE DATABASE IF NOT EXISTS community_work_finder
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE community_work_finder;
-
+-- Select the InfinityFree database in phpMyAdmin before importing this file.
+-- This installer does not create, drop, or switch databases.
 SET NAMES utf8mb4;
--- Import once into a new/empty database. This script intentionally does not drop existing tables or data.
+-- Import once into the empty database created in the InfinityFree control panel. Existing tables are not dropped.
 
 -- Signup, login, and profile page.
 CREATE TABLE users (
